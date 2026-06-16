@@ -1,0 +1,19 @@
+{
+  "name": "\u2b50\u2b50\u83dc\u5355",
+  "short_name": "\u2b50\u2b50\u83dc\u5355",
+  "description": "\u672c\u673a\u4fdd\u5b58\u7684\u624b\u673a\u83dc\u5355\u548c\u661f\u661f\u8d44\u4ea7\u7ba1\u7406",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#2f6f48",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

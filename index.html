@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6f48">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="&#11088;&#11088;&#33756;&#21333;">
+  <title>&#11088;&#11088;&#33756;&#21333;</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">&#26412;&#26426;&#20445;&#23384;</p>
+        <h1>&#11088;&#11088;&#33756;&#21333;</h1>
+      </div>
+      <button class="icon-button primary" type="button" id="addDishButton" aria-label="&#26032;&#22686;&#33756;&#21697;">+</button>
+    </header>
+
+    <section class="owners-grid" aria-label="&#20027;&#20154;&#26143;&#26143;&#36164;&#20135;" id="ownersGrid"></section>
+
+    <section class="toolbar" aria-label="&#33756;&#21333;&#24037;&#20855;">
+      <label class="search-field">
+        <span>&#25628;&#32034;</span>
+        <input type="search" id="searchInput" placeholder="&#33756;&#21517;&#12289;&#20998;&#31867;&#25110;&#22791;&#27880;">
+      </label>
+      <label class="sort-field">
+        <span>&#25490;&#24207;</span>
+        <select id="sortSelect">
+          <option value="created">&#26368;&#26032;</option>
+          <option value="name">&#21517;&#31216;</option>
+          <option value="priceAsc">&#20215;&#26684;&#20302;&#21040;&#39640;</option>
+          <option value="priceDesc">&#20215;&#26684;&#39640;&#21040;&#20302;</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="status-line" id="statusLine" role="status" aria-live="polite"></section>
+
+    <section class="dish-list" id="dishList" aria-label="&#33756;&#21697;&#21015;&#34920;"></section>
+
+    <section class="activity-panel">
+      <div class="section-heading">
+        <h2>&#26368;&#36817;&#35760;&#24405;</h2>
+      </div>
+      <ol class="activity-list" id="activityList"></ol>
+    </section>
+
+    <section class="backup-panel" aria-label="&#25968;&#25454;&#22791;&#20221;">
+      <div class="section-heading">
+        <h2>&#25968;&#25454;&#22791;&#20221;</h2>
+      </div>
+      <div class="backup-actions">
+        <button class="secondary-button" type="button" id="exportDataButton">&#23548;&#20986;&#25968;&#25454;</button>
+        <button class="primary-button" type="button" id="importDataButton">&#23548;&#20837;&#25968;&#25454;</button>
+        <input id="importDataInput" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dish-dialog" id="dishDialog">
+    <form method="dialog" class="dish-form" id="dishForm">
+      <div class="section-heading">
+        <h2 id="dialogTitle">&#26032;&#22686;&#33756;&#21697;</h2>
+        <button class="icon-button ghost" type="button" id="closeDialogButton" aria-label="&#20851;&#38381;">x</button>
+      </div>
+      <input type="hidden" id="dishId">
+      <label>
+        <span>&#33756;&#21517;</span>
+        <input id="dishName" autocomplete="off" required>
+      </label>
+      <label>
+        <span>&#26143;&#26143;&#20215;&#26684;</span>
+        <input id="dishPrice" inputmode="numeric" pattern="[0-9]*" required>
+      </label>
+      <label class="image-picker">
+        <span>&#33756;&#21697;&#22270;&#29255;</span>
+        <input id="dishImage" type="file" accept="image/*">
+      </label>
+      <div class="image-preview" id="imagePreview" aria-live="polite"></div>
+      <label>
+        <span>&#20998;&#31867;</span>
+        <input id="dishCategory" autocomplete="off" placeholder="&#23478;&#24120;&#33756;&#12289;&#32905;&#33756;&#12289;&#39278;&#21697;">
+      </label>
+      <label>
+        <span>&#22791;&#27880;</span>
+        <textarea id="dishNote" rows="3" placeholder="&#21475;&#21619;&#12289;&#39135;&#26448;&#25110;&#20854;&#20182;&#35828;&#26126;"></textarea>
+      </label>
+      <p class="form-error" id="formError"></p>
+      <div class="form-actions">
+        <button class="danger-button" type="button" id="deleteDishButton">&#21024;&#38500;</button>
+        <button class="secondary-button" type="button" id="cancelDishButton">&#21462;&#28040;</button>
+        <button class="primary-button" type="submit">&#20445;&#23384;</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>&#36825;&#20010;&#39029;&#38754;&#38656;&#35201;&#21551;&#29992; JavaScript &#25165;&#33021;&#31649;&#29702;&#33756;&#21333;&#12290;</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
